@@ -1,21 +1,23 @@
-ul{
+
+ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  justify-content: center;
+  gap: 24px;
   list-style: none;
-  padding: 0;
+  padding: 20px;
 }
 
-li{
+li {
   border: 1px solid black;
   border-radius: 8px;
   padding: 12px;
   text-align: center;
-  width: 120px;
+  width: 150px;
   background-color: pink;
 }
 
-.header{
+.header {
   position: relative;
   padding: 40px;
   display: flex;
@@ -23,7 +25,7 @@ li{
   align-items: center;
 }
 
-.header h1{
+.header h1 {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
