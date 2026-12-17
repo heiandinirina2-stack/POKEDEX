@@ -40,33 +40,58 @@ export default async function PokemonDetails({
   const formattedId = String(pokemon.id).padStart(3, "0");
 
   return (
-    <div className="pokemon-details">
-      <Link href="/">← Retour à la Pokédex</Link>
+    <main className="pokemon-details">
+      <Link href="/" className="back-link">
+        ← Retour à la Pokédex
+      </Link>
 
-      <h1>{pokemon.name}</h1>
+      <section className="details-card">
+        <div className="pokemon-heading">
+          <p className="pokemon-number">#{formattedId}</p>
+          <h1>{pokemon.name}</h1>
+        </div>
 
-      <p>#{formattedId}</p>
+        <div className="pokemon-image">
+          <Image
+            src={pokemon.sprites.front_default}
+            alt={pokemon.name}
+            width={250}
+            height={250}
+            unoptimized
+          />
+        </div>
 
-      <Image
-        src={pokemon.sprites.front_default}
-        alt={pokemon.name}
-        width={200}
-        height={200}
-        unoptimized
-      />
+        <div className="pokemon-types">
+          <h2>Types</h2>
 
-      <h2>Informations</h2>
+          <div className="types-list">
+            {pokemon.types.map((item) => (
+              <span
+                className={`type-badge type-${item.type.name}`}
+                key={item.type.name}
+              >
+                {item.type.name}
+              </span>
+            ))}
+          </div>
+        </div>
 
-      <p>Taille : {pokemon.height / 10} m</p>
-      <p>Poids : {pokemon.weight / 10} kg</p>
+        <div className="pokemon-info">
+          <h2>Informations</h2>
 
-      <h2>Types</h2>
+          <div className="info-list">
+            <div className="info-item">
+              <span>Taille</span>
+              <strong>{pokemon.height / 10} m</strong>
+            </div>
 
-      <ul>
-        {pokemon.types.map((item) => (
-          <li key={item.type.name}>{item.type.name}</li>
-        ))}
-      </ul>
-    </div>
+            <div className="info-item">
+              <span>Poids</span>
+              <strong>{pokemon.weight / 10} kg</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
