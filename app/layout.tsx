@@ -1,4 +1,3 @@
-
 import "./globals.css";
 
 export const metadata = {
@@ -6,7 +5,11 @@ export const metadata = {
   description: "Mon application Pokédex avec Next.js",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="fr">
       <body>{children}</body>
